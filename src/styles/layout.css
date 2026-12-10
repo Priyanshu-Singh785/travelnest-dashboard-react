@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Responsive Grid Layout — Mobile-First (320px -> 600px -> 1024px -> 1440px)
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sticky Top Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: var(--header-height);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+/* Mobile (< 600px): Single column stack in exact order 1, 2, 3, 4, 5, 6 */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Off-canvas Sidebar Drawer for Mobile & Tablet (< 1024px) */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 50;
+  width: min(272px, 84vw);
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(-100%);
+  transition: transform var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+
+.sidebar--open {
+  transform: translateX(0);
+}
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.drawer-overlay--visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Tablet Layout (600px - 1023px): 2-column grid, C1 spans both columns */
+@media (min-width: 600px) {
+  .main-content {
+    padding: var(--space-5);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .card--c1 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop Layout (>= 1024px): Header + Slim 80px Sidebar + 12-col Grid */
+@media (min-width: 1024px) {
+  .app-shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-rail-width) minmax(0, 1fr);
+    grid-template-rows: var(--header-height) 1fr;
+    min-height: 100vh;
+  }
+
+  .site-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: var(--header-height);
+    grid-column: 1;
+    grid-row: 2;
+    width: var(--sidebar-rail-width);
+    height: calc(100vh - var(--header-height));
+    transform: none;
+    box-shadow: none;
+    border-right: 1px solid var(--color-border);
+    padding: var(--space-4) var(--space-2);
+    z-index: 20;
+    overflow: visible;
+  }
+
+  .main-content {
+    grid-column: 2;
+    grid-row: 2;
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: minmax(320px, auto);
+    gap: var(--space-5);
+  }
+
+  /* Row 1: C1 (5 cols), C2 (3 cols), C3 (4 cols) */
+  .card--c1 {
+    grid-column: span 5;
+  }
+
+  .card--c2 {
+    grid-column: span 3;
+  }
+
+  .card--c3 {
+    grid-column: span 4;
+  }
+
+  /* Row 2: C4 (4 cols), C5 (4 cols), C6 (4 cols) */
+  .card--c4 {
+    grid-column: span 4;
+  }
+
+  .card--c5 {
+    grid-column: span 4;
+  }
+
+  .card--c6 {
+    grid-column: span 4;
+  }
+}
